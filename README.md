@@ -2,8 +2,6 @@
 
 Website for **Rejuven Glow and Wellness Limited**, a spa in Abuja, Nigeria. It is a fast, front-end-only site (plain HTML, CSS and JavaScript) with WhatsApp booking, a price list in Naira, membership plans, a blog and an open-now badge.
 
-> **Status:** design is finished; all text, prices, names, ratings and articles are **placeholder content** to replace with your own before launch (see the [launch checklist](#before-you-launch)).
-
 ## Features
 
 - **Five pages** with no page reloads: Home, Services, About, Blog and Contact (plus an article page for every post).
