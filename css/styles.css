@@ -32,7 +32,6 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background: var(--paper);
 }
@@ -3568,6 +3567,10 @@ body:has(.sheet:not([hidden])) .fab {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+html:not(.ready) .foot,
+html:not(.ready) .fab {
+  visibility: hidden;
 }
 /* ===== Dark mode: follows the device setting; the toggle overrides it ===== */
 @media (prefers-color-scheme: dark) {

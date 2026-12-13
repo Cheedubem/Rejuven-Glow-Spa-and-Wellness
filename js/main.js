@@ -533,6 +533,11 @@
     document.title = p.title + " | Rejuven Glow";
     return true;
   }
+  var root = document.documentElement;
+  /* Stop the browser restoring an old scroll position on reload; we start at the top. */
+  try {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  } catch (e) {}
   var viewsEl = $$(".view");
   function route() {
     var h = "";
@@ -566,7 +571,11 @@
       if (on) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    /* Jump straight to the top. The page has "scroll-behavior: smooth", which would
+       otherwise animate this and look like the page sliding up from the bottom. */
+    root.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
+    root.style.scrollBehavior = "";
     if (!reduce && "IntersectionObserver" in window) {
       requestAnimationFrame(function () {
         $$(".rv:not(.pre)").forEach(function (e) {
@@ -787,4 +796,6 @@
   progress();
   window.addEventListener("hashchange", route);
   route();
+  /* Page is built: reveal the footer and floating buttons (kept hidden until now so they never flash at the top). */
+  root.classList.add("ready");
 })();

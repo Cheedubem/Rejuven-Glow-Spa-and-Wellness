@@ -16,6 +16,12 @@
       rel="stylesheet"
     />
     <!-- All styling lives here -->
+    <script>
+      /* Run before the page paints: never restore an old scroll position */
+      try {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
